@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= @title || "Getting started in Ruby" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Getting started in Ruby</h1>
+
+    <section>
+      <h2>1. What you'll need</h2>
+      <ul>
+        <li>Ruby (2.7+, recommended 3.x)</li>
+        <li>Terminal / command line</li>
+        <li>Text editor (VS Code, Sublime, etc.)</li>
+        <li>Optional: rbenv or rvm to manage Ruby versions</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Install Ruby (macOS / Linux)</h2>
+      <pre><code># using rbenv (recommended)
+curl -fsSL https://github.com/rbenv/rbenv-installer/raw/main/bin/rbenv-installer | bash
+# follow the post-install instructions printed by the script
+rbenv install 3.2.2
+rbenv global 3.2.2
+
+# check
+ruby -v</code></pre>
+      <p>On Windows, use RubyInstaller or WSL for a Linux-like setup.</p>
+    </section>
+
+    <section>
+      <h2>3. Your first Ruby program</h2>
+      <p>Create <code>hello.rb</code>:</p>
+      <pre><code>puts "Hello, world!"</code></pre>
+      <p>Run it:</p>
+      <pre><code>ruby hello.rb</code></pre>
+    </section>
+
+    <section>
+      <h2>4. Small Ruby examples</h2>
+
+      <h3>Variables and types</h3>
+      <pre><code>name = "Alan"
+age = 28
+pi = 3.14159
+puts "#{name} is #{age} years old"</code></pre>
+
+      <h3>Methods</h3>
+      <pre><code>def greet(name)
+  "Hello, #{name}!"
+end
+
+puts greet("World")</code></pre>
+
+      <h3>Arrays and loops</h3>
+      <pre><code>items = ['apple','banana','cherry']
+items.each do |item|
+  puts item
+end</code></pre>
+    </section>
+
+    <section>
+      <h2>5. Gems and Bundler</h2>
+      <p>Gems are Ruby packages. Use Bundler to manage dependencies:</p>
+      <pre><code>gem install bundler
+bundle init         # creates a Gemfile
+# edit Gemfile and add gems, e.g.:
+# gem "faker"
+
+bundle install</code></pre>
+    </section>
+
+    <section>
+      <h2>6. Running a small Sinatra app</h2>
+      <p>Save this in <code>app.rb</code> (if you haven't already):</p>
+      <pre><code>require 'sinatra'
+
+get '/' do
+  "Hello from Sinatra!"
+end
+
+# run with: ruby app.rb</code></pre>
+      <p>Or use <code>shotgun</code> for auto-reload:</p>
+      <pre><code>gem install shotgun
+shotgun app.rb</code></pre>
+    </section>
+
+    <section>
+      <h2>7. Next steps & resources</h2>
+      <ul>
+        <li>Official Ruby docs: <code>ruby-lang.org</code></li>
+        <li>Sinatra quickstart: read the Sinatra README</li>
+        <li>Try small projects: CLI tools, scrapers, or micro web apps</li>
+      </ul>
+    </section>
+
+    <p><a href="/docs">← Back to home</a></p>
+  </main>
+</body>
+</html>

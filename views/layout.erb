@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Ruby</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Learn Ruby</h1>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li>
+          <div class="theme-toggle" id="theme-toggle">
+            <span class="theme-emoji">☀️</span>
+            <div class="toggle-switch">
+              <div class="toggle-slider"></div>
+            </div>
+            <span class="theme-emoji">🌙</span>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <%= yield %>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Learn Ruby - Your Journey Starts Here</p>
+  </footer>
+
+  <script src="/js/theme-toggle.js"></script>
+</body>
+</html>
