@@ -34,10 +34,60 @@ person2 = Person.new("Bob", 30)
 puts person1.introduce   # => "Hi! My name is Alice and I'm 25 years old."
 puts person2.introduce   # => "Hi! My name is Bob and I'm 30 years old."
 </pre></code></li>
-  <li><strong>Class variables</strong> — begin with <code>@@</code>, shared across a class and its subclasses.</li>
-  <li><strong>Global variables</strong> — begin with <code>$</code>, accessible anywhere (use sparingly).</li>
+  <li><strong>Class variables:</strong> A class variable is a variable that is defined in a class and is accessible to all the instances of that class. Class variables are denoted by two <code>@@</code> symbols at the beginning of the variable name.<div class="code-example"><pre><code>class Car
+  @@count = 0   # class variable shared by all cars
+
+  def initialize(model)
+    @model = model     # instance variable (unique to each car)
+    @@count += 1       # increase shared count
+  end
+
+  def self.total_cars
+    @@count            # class method to read shared count
+  end
+end
+
+car1 = Car.new("Toyota")
+car2 = Car.new("Ford")
+car3 = Car.new("Honda")
+
+puts Car.total_cars   # => 3
+</pre></code></div></li>
+  <li><strong>Global variables:</strong> global variable is a variable that can be accessed from anywhere in a Ruby program. Global variables are denoted by the $ symbol at the beginning of the variable name. Here is an example of declaring and using a global variable in Ruby<div class="code-example"><pre><code># 🌍 Global variable
+$message = "Welcome to Ruby!"
+
+class User
+  @@user_count = 0   # 🏫 Class variable (shared by all users)
+
+  def initialize(name)
+    @name = name      # 👤 Instance variable (unique to each user)
+    @@user_count += 1
+  end
+
+  def introduce
+    greeting = "Hello"      # 💬 Local variable (only inside this method)
+    puts "#{greeting}, I'm #{@name}!"   # use local + instance variables
+  end
+
+  def self.total_users
+    @@user_count
+  end
+end
+
+# Create two users
+user1 = User.new("Alice")
+user2 = User.new("Bob")
+
+# Call their instance method
+user1.introduce     # => "Hello, I'm Alice!"
+user2.introduce     # => "Hello, I'm Bob!"
+
+# Use the class method (class variable)
+puts "Total users: #{User.total_users}"   # => 2
+
+# Use the global variable
+puts $message   # => "Welcome to Ruby!"
+</code></pre></li>
 </ul>
 
-<h3>Local variables</h3>
-<p>Local variables are created by assignment and are scoped to the method or block where they are defined.</p>
 </section>
