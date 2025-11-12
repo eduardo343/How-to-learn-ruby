@@ -21,3 +21,7 @@ end
 get '/docs/getting-started' do
   erb :'docs/getting-started'
 end
+
+get '/docs/basics' do
+  erb :'docs/basics'
+end

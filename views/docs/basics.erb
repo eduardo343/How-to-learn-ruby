@@ -1,0 +1,43 @@
+<section>
+<h2>Variables in Ruby</h2>
+<p>In Ruby, a variable is a designated storage space for a value or an object reference. Variables are dynamically typed.</p>
+
+<h3>Types of variables</h3>
+<ul>
+  <li><strong>A local variable: is a variable that is defined in a method or block and is only accessible within that method or block. Local variables are denoted by a lowercase letter or underscore at the beginning of the variable name.
+  <div class="code-example"><pre><code>
+ def greet
+  name = "Alan"  # local variable
+  "Hello, #{name}!"
+end
+
+puts greet          # => "Hello, Alan!"
+puts name           # ❌ Error! 'name' is not defined here
+
+</code></pre></li></div>
+
+<li><strong>Instance variables:</strong>An instance variable is a variable that is associated with an instance of a class. They are used to store data that is unique to each object created from the same class. They are denoted by the @ symbol at the beginning of the variable name.  <div class="code-example"><pre><code>class Person
+  def initialize(name, age)
+    @name = name      # instance variable
+    @age = age        # instance variable
+  end
+
+  def introduce
+    "Hi! My name is #{@name} and I'm #{@age} years old."
+  end
+end
+
+# Create two different instances (objects)
+person1 = Person.new("Alice", 25)
+person2 = Person.new("Bob", 30)
+
+puts person1.introduce   # => "Hi! My name is Alice and I'm 25 years old."
+puts person2.introduce   # => "Hi! My name is Bob and I'm 30 years old."
+</pre></code></li>
+  <li><strong>Class variables</strong> — begin with <code>@@</code>, shared across a class and its subclasses.</li>
+  <li><strong>Global variables</strong> — begin with <code>$</code>, accessible anywhere (use sparingly).</li>
+</ul>
+
+<h3>Local variables</h3>
+<p>Local variables are created by assignment and are scoped to the method or block where they are defined.</p>
+</section>
